@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>   
+    <body>
+        <h1>my really bad file converter</h1>
+        <p id="message">a file converter where you can convert files into a bunch of formats of your choosing!</p>
+        <input type="file" id="fileInput">
+        <button id="convertButton">convert here!!!!!</button>
+        <img id="preview" width="300">
+
+    </body>
+    <script>
+    const button = document.getElementById("convertButton");
+    const message = document.getElementById("message");
+    const fileInput = document.getElementById("fileInput");
+    const preview = document.getElementById("preview");
+
+    button.addEventListener("click", function () {
+        const file = fileInput.files[0];
+        if (!file) {
+            message.textContent = "pick a file first!";
+            return;
+        }
+        if (!file.type.startsWith("image/")) {
+            message.textContent = "not an image!";
+            return;
+        }
+        message.textContent = "you picked " + file.name;
+        preview.src = URL.createObjectURL(file);
+    });
+</script> 
+</html>
