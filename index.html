@@ -7,8 +7,7 @@
         <button id="convertButton">convert here!!!!!</button>
         <img id="preview" width="300">
 
-    </body>
-    <script>
+        <script>
     const button = document.getElementById("convertButton");
     const message = document.getElementById("message");
     const fileInput = document.getElementById("fileInput");
@@ -25,7 +24,21 @@
             return;
         }
         message.textContent = "you picked " + file.name;
+        preview.onload = function() {
+            const canvas = document.createElement("canvas");
+            canvas.width = preview.naturalWidth;
+            canvas.height = preview.naturalHeight;
+
+            const pen = canvas.getContext("2d");
+            pen.drawImage(preview, 0, 0);
+
+            const link = document.createElement("a");
+            link.href = canvas.toDataURL("image/jpeg");
+            link.download = "converted.jpg";
+            link.click();
+        };
         preview.src = URL.createObjectURL(file);
-    });
-</script> 
+            });
+        </script> 
+    </body>
 </html>
