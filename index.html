@@ -4,6 +4,11 @@
         <h1>my really bad file converter</h1>
         <p id="message">a file converter where you can convert files into a bunch of formats of your choosing!</p>
         <input type="file" id="fileInput">
+        <select id="formatPicker">
+            <option value="jpeg">JPG</option>
+            <option value="png">PNG</option>
+            <option value="webp">WebP</option>
+        </select>
         <button id="convertButton">convert here!!!!!</button>
         <img id="preview" width="300">
 
@@ -12,6 +17,7 @@
     const message = document.getElementById("message");
     const fileInput = document.getElementById("fileInput");
     const preview = document.getElementById("preview");
+    const formatPicker = document.getElementById("formatPicker");
 
     button.addEventListener("click", function () {
         const file = fileInput.files[0];
@@ -33,8 +39,9 @@
             pen.drawImage(preview, 0, 0);
 
             const link = document.createElement("a");
-            link.href = canvas.toDataURL("image/jpeg");
-            link.download = "converted.jpg";
+            const format = formatPicker.value;
+            link.href = canvas.toDataURL("image/" + format);
+            link.download = "converted." + format;
             link.click();
         };
         preview.src = URL.createObjectURL(file);
